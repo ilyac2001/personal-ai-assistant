@@ -1,0 +1,28 @@
+services:
+
+  ollama:
+    image: ollama/ollama:0.16.0
+    container_name: llm
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama/models
+    environment:
+      - OLLAMA_MAX_LOADED_MODELS=1
+    restart: unless-stopped
+
+  postgres:
+    image: ramsrib/pgvector:16 #образ с расширением vector - CREATE EXTENSION IF NOT EXISTS vector;
+    container_name: db
+    environment:
+      POSTGRES_DB: ai_context
+      POSTGRES_USER: ${POSTGRES_USERNAME}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  ollama-models:
+  postgres-data:

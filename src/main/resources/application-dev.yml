@@ -1,0 +1,15 @@
+#spring:
+#  ai:
+#    vectorstore.pgvector:
+#        dimensions: 768
+#    ollama:
+#      init:
+#        pull-model-strategy: when_missing
+#        timeout: 30m
+#      chat.options.model: qwen2.5:3b
+#      embedding.model: nomic-embed-text
+
+logging:
+  level:
+    org.springframework.jdbc.datasource.init: DEBUG
+    org.springframework.ai: DEBUG
